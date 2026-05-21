@@ -47,10 +47,10 @@ yarn global add readme-now
 
 | Method | Command |
 | ------ | ------- |
-| **curl (Linux/macOS)** | `curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/readme-now/main/scripts/install.sh \| bash` |
-| **PowerShell (Windows)** | `iwr https://raw.githubusercontent.com/YOUR_USERNAME/readme-now/main/scripts/install.ps1 \| iex` |
+| **curl (Linux/macOS)** | `curl -fsSL https://raw.githubusercontent.com/Inreal-Solutions/Readme/main/scripts/install.sh \| bash` |
+| **PowerShell (Windows)** | `iwr https://raw.githubusercontent.com/Inreal-Solutions/Readme/main/scripts/install.ps1 \| iex` |
 | **pip** | `pip install readme-now` _(Python wrapper, coming soon)_ |
-| **brew** | `brew install YOUR_USERNAME/tap/readme-now` _(coming soon)_ |
+| **brew** | `brew install Inreal-Solutions/tap/readme-now` _(coming soon)_ |
 | **scoop** | `scoop install readme-now` _(coming soon)_ |
 
 ## 🚀 Usage
@@ -108,18 +108,18 @@ pip install readme-now   # Python wrapper — downloads correct binary
 
 ### brew (macOS)
 ```sh
-brew install YOUR_USERNAME/tap/readme-now
+brew install Inreal-Solutions/tap/readme-now
 ```
 
 ### scoop (Windows)
 ```sh
-scoop bucket add YOUR_USERNAME https://github.com/YOUR_USERNAME/scoop-bucket
+scoop bucket add Inreal-Solutions https://github.com/Inreal-Solutions/scoop-bucket
 scoop install readme-now
 ```
 
 ### curl (everyone)
 ```sh
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/readme-now/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Inreal-Solutions/Readme/main/scripts/install.sh | bash
 ```
 
 ### Direct binary (CI/CD)

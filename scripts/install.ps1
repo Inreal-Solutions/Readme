@@ -1,7 +1,7 @@
-# iwr https://raw.githubusercontent.com/YOUR_USERNAME/readme-now/main/scripts/install.ps1 | iex
+# iwr https://raw.githubusercontent.com/Inreal-Solutions/Readme/main/scripts/install.ps1 | iex
 $ErrorActionPreference = 'Stop'
 
-$REPO        = 'YOUR_USERNAME/readme-now'
+$REPO        = 'Inreal-Solutions/Readme'
 $INSTALL_DIR = "$env:LOCALAPPDATA\Programs\readme-now"
 
 # Fetch latest release tag

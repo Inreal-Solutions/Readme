@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/readme-now/main/scripts/install.sh | bash
+# curl -fsSL https://raw.githubusercontent.com/Inreal-Solutions/Readme/main/scripts/install.sh | bash
 set -euo pipefail
 
-REPO="YOUR_USERNAME/readme-now"
+REPO="Inreal-Solutions/Readme"
 BINARY="readme-now"
 INSTALL_DIR="${INSTALL_DIR:-/usr/local/bin}"
 
