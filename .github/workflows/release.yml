@@ -1,0 +1,101 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  # ── Build standalone binaries ──────────────────────────────────────────────
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            pkg_target: node20-linux-x64
+            artifact: readme-now-linux-x64
+
+          - os: ubuntu-latest
+            pkg_target: node20-linux-arm64
+            artifact: readme-now-linux-arm64
+
+          - os: macos-13          # Intel
+            pkg_target: node20-macos-x64
+            artifact: readme-now-macos-x64
+
+          - os: macos-14          # Apple Silicon
+            pkg_target: node20-macos-arm64
+            artifact: readme-now-macos-arm64
+
+          - os: windows-latest
+            pkg_target: node20-win-x64
+            artifact: readme-now-win-x64.exe
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build bundle
+        run: npm run build
+
+      - name: Package binary
+        run: >
+          npx pkg dist/cli.cjs
+          --targets ${{ matrix.pkg_target }}
+          --output dist/${{ matrix.artifact }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: dist/${{ matrix.artifact }}
+
+  # ── Publish to npm ──────────────────────────────────────────────────────────
+  npm-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: https://registry.npmjs.org
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+      - run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  # ── Create GitHub Release with all binaries ─────────────────────────────────
+  release:
+    needs: [build, npm-publish]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Create checksums
+        run: |
+          cd artifacts
+          find . -type f | sort | xargs sha256sum > ../checksums.txt
+          mv ../checksums.txt .
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            artifacts/**/*
